@@ -10,7 +10,9 @@ static void Main(string[] args)
    parser.SetupHelp("h", "help", "?")
          .Callback(Console.WriteLine);
 
-   parser.Parse(args);
+   var result = parser.Parse(args);
+   
+   if(result.HelpCalled) return;
 }
 ```
 
