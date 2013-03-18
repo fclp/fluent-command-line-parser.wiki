@@ -105,3 +105,11 @@ Some functional changes have been made which may impact existing behaviour.
 `--filename C:\My Documents\file1.txt` is **NOT** valid (filename with whitespace NOT wrapped in double quotes)
 
 `--filename C:\DirWithNoWhiteSpace\file1.txt` is **valid** (filename without whitespace not wrapped in double quotes)
+
+### Breaking Api Changes
+
+Changes have been kept to a minimal with the following changes made:
+
+* The `CommandLineOptionFormatter.ShowHeader` property is no longer public and therefore not settable. The header will always be unseen by default. If you would like a header to be displayed you should instead use the new `WithHeader(string)` method when setting up the help. e.g.
+
+ `.SetupHelp("?").WithHeader("text to display at the top")` 
