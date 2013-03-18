@@ -86,3 +86,9 @@ Some functional changes have been made which may impact existing behaviour.
 * Short options must be exactly a single character. Attempting to define anything else will result in an error. This change was made to allow combining short options.
 * Short options are defined using the `-` prefix only. Other prefixes such as `--` and `/` denote long options and thus have different behaviour in the parser (no combined options).
 * String arguments that contain whitespace but are not wrapped in double quotes cannot be parsed and are returned as errors from the parse operation.
+
+`--filename "C:\My Documents\file1.txt"` is **valid** (filename with whitespace wrapped in double quotes)
+
+`--filename C:\My Documents\file1.txt` is **NOT** valid (filename with whitespace NOT wrapped in double quotes)
+
+`--filename C:\DirWithNoWhiteSpace\file1.txt` is **valid** (filename without whitespace not wrapped in double quotes)
