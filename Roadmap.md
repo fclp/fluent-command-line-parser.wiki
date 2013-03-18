@@ -79,6 +79,19 @@ y is value
 z is value
 ```
 
+As such `-xyz value` can be described as shorthand for
+
+`-x value -y value -z value`
+
+More commonly this feature is used to handle multiple boolean options
+
+`-xyz` **enable** option **x**, **y** and **z**
+
+`-xyz+` **enable** option **x**, **y** and **z**
+
+`-xyz-` **disable** option **x**, **y** and **z**
+
+
 ### Functional Changes (!)
 
 Some functional changes have been made which may impact existing behaviour.
