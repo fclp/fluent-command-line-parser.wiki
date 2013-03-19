@@ -91,6 +91,39 @@ More commonly this feature is used to handle multiple boolean options
 
 `-xyz-` **disable** option **x**, **y** and **z**
 
+### Setup Help & Empty Arguments
+
+```	
+static void Main(string[] args)
+{
+   var parser = new FluentCommandLineParser();
+
+   parser.SetupHelp("h", "help", "?")
+         .Callback(text => Console.WriteLine(text);
+
+   var result = parser.Parse(args);
+   
+   if(result.HelpCalled)
+   {
+      // help
+   }
+
+   if(result.EmptyArgs)
+   {
+      // empty
+   }
+}
+```
+
+The following are available from the `.SetupHelp()` method to define its behaviour:
+
+`.Callback<string>(text => Console.WriteLine(text))` Specified the delegate to be invoked with any setup options formatted for the console.
+
+`.Callback(() => Environment.Exit(1))` Specified the delegate to be invoked without any arguments. This can be in addition to the delegate with arguments and in this case is always called last.
+
+`.WithCustomFormatter(new CustomOptionFormatter())` Specifies a custom formatter to use.
+
+`.UseForEmptyArgs()` Specifies that empty arguments should be handled the same way as the setup help arguments; that is for example, if empty arguments are provided then the same help text can be printed to the console.
 
 ### Functional Changes (!)
 
@@ -113,3 +146,5 @@ Changes have been kept to a minimal with the following changes made:
 * The `CommandLineOptionFormatter.ShowHeader` property is no longer public and therefore not settable. The header will always be unseen by default. If you would like a header to be displayed you should instead use the new `WithHeader(string)` method when setting up the help. e.g.
 
  `.SetupHelp("?").WithHeader("text to display at the top")` 
+
+* Although not visible to through the main Api, the internals have been modified to provide more extendable behaviour. 
