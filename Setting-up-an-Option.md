@@ -61,4 +61,13 @@ Is it good practice to describe how Options are used in the help text. Each Opti
 
 ### Supported Types
 
+`.Setup<string>`
+`.Setup<bool>`
+`.Setup<int>`
+`.Setup<double>`
+`.Setup<List<string>>`
+`.Setup<List<bool>>`
+`.Setup<List<int>>`
+`.Setup<List<double>>`
+
 ### Lists
