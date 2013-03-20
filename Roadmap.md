@@ -139,7 +139,7 @@ Some functional changes have been made which may impact existing behaviour.
 
 `--filename C:\DirWithNoWhiteSpace\file1.txt` is **valid** (filename without whitespace not wrapped in double quotes)
 
-### Breaking Api Changes
+### Breaking Api Changes (!!)
 
 Changes have been kept to a minimal with the following changes made:
 
