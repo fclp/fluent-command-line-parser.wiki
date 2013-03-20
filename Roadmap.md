@@ -148,3 +148,4 @@ Changes have been kept to a minimal with the following changes made:
  `.SetupHelp("?").WithHeader("text to display at the top")` 
 
 * Although not visible to through the main Api, the internals have been modified to provide more extendable behaviour. 
+* The `parser.CreateShowUsageText()` method has been dropped to simplify the Api. You can either use the `.SetupHelp()` method to get the usage text or use the `OptionFormatter` property on the parser itself.
