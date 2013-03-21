@@ -143,7 +143,7 @@ var result = p.Parse(args);
 
 if(result.HasErrors)
 {
-  Console.WriteLine(result.FormattedError);
+  Console.WriteLine(result.ErrorText);
 }
 ```
 
