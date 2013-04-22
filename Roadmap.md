@@ -4,6 +4,10 @@
 
 In v1.1 and earlier, to setup an Option a short name must always be supplied. This has now been changed so Options with only long names can be created.
 
+### Better Option Validation
+
+The validation invoked when setting up new Options has been re-factored and improved. More meaningful error message will now be thrown when called with invalid data.
+
 ### Functional Changes (!)
 
 Some functional changes have been made which may impact existing behaviour.
