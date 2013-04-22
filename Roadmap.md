@@ -4,7 +4,7 @@
 
 Some functional changes have been made which may impact existing behaviour.
 
-A <code>InvalidOptionName</code> is now thrown if:
+A <code>InvalidOptionNameException</code> is now thrown when setting up an Option if:
 
 - A specified long Option name is a single char in length.
 - A specified long Option name contains <code>:</code> or <code>=</code> characters anywhere within it.
