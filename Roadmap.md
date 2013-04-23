@@ -56,7 +56,7 @@ A `InvalidOptionNameException` is now thrown when setting up an Option if:
 - A specified long Option name is a single char in length.
 - A specified long Option name contains `:` or `=` characters anywhere within it.
 
-Short, long and help Options are now case sensitive. This means that `-s` and `-S` are considered different, also long Options `--long` and `--LONG` are considered different.
+Short, long and help Options are now case sensitive. This means that `-s` and `-S` are considered different, also long Options `--long` and `--LONG` are considered different. This behaviour can be disabled and case ignored by doing `parser.IsCaseSensitive = false`.
 
 ### Breaking Api Changes (!!)
 
