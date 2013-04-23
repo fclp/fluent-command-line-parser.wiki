@@ -1,10 +1,9 @@
 ## v1.2
 
 ### Fluent Command Line Builder
+Instead of assigning parsed values to variables you can use the Fluent Command Line Builder to automatically create a defined object type and setup individual Options for each strongly-typed property. Because the builder is simply a wrapper around the parser you can still use the Fluent Command Line Parser Api to define the behaviour for each Option.
 
-automatically create a defined object type and setup individual Options for each strongly-typed property. 
-
-For example:
+The Fluent Command Line Builder can build a type and populate the properties with parsed values such as in the following example: 
 ```
 public class ApplicationArguments
 {
@@ -12,31 +11,32 @@ public class ApplicationArguments
    public bool Silent { get; set; }
    public string NewValue { get; set; }
 }
-```
-we can parse strongly types values directly to a built instance of the type using the `FluentCommandLineBuilder`
-```
-// create a builder for the ApplicationArguments type
-var b = new FluentCommandLineBuilder<ApplicationArguments>();
 
-// specify which property the value will be assigned too.
-b.Setup(arg => arg.RecordId)
- .As('r', "record") // define the short and long option name
- .Required(); 
-
-b.Setup(arg => arg.NewValue)
- .As('v', "value")
- .Required();
-
-b.Setup(arg => arg.Silent)
- .As('s', "silent")
- .SetDefault(false); // use the standard fluent Api to define expected behaviour
-
-var result = b.Parse(args);
-
-if(result.HasErrors == false)
+static void Main(string[] args)
 {
-   // get the create object from the Object property on the builder.
-   application.Run(b.Object);
+   // create a builder for the ApplicationArguments type
+   var b = new FluentCommandLineBuilder<ApplicationArguments>();
+
+   // specify which property the value will be assigned too.
+   b.Setup(arg => arg.RecordId)
+    .As('r', "record") // define the short and long option name
+    .Required(); // using the standard fluent Api to declare this Option as required.
+
+   b.Setup(arg => arg.NewValue)
+    .As('v', "value")
+    .Required();
+
+   b.Setup(arg => arg.Silent)
+    .As('s', "silent")
+    .SetDefault(false); // use the standard fluent Api to define a default value if non is specified in the arguments
+
+   var result = b.Parse(args);
+
+   if(result.HasErrors == false)
+   {
+      // use the instantiated ApplicationArguments object from the Object property on the builder.
+      application.Run(b.Object);
+   }
 }
 ```
 ### Setup Option by specifying long name only
