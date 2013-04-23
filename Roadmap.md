@@ -13,7 +13,7 @@ public class ApplicationArguments
    public string NewValue { get; set; }
 }
 ```
-we can parse strongly types values directly to a build instance of the type using the `FluentCommandLineBuilder`
+we can parse strongly types values directly to a built instance of the type using the `FluentCommandLineBuilder`
 ```
 // create a builder for the ApplicationArguments type
 var b = new FluentCommandLineBuilder<ApplicationArguments>();
