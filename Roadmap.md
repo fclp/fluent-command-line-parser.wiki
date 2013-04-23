@@ -41,7 +41,7 @@ if(result.HasErrors == false)
 ```
 ### Setup Option by specifying long name only
 
-In v1.1 and earlier, to setup an Option a short name must always be supplied. This has now been changed so Options with only long names can be created.
+In v1.1 and earlier, to setup an Option a short name must always be supplied. This has now been changed so Options with just long names can also be created.
 
 ### Better Option Validation
 
