@@ -1,5 +1,44 @@
 ## v1.2
 
+### Fluent Command Line Builder
+
+automatically create a defined object type and setup individual Options for each strongly-typed property. 
+
+For example:
+```
+public class ApplicationArguments
+{
+   public int RecordId { get; set; }
+   public bool Silent { get; set; }
+   public string NewValue { get; set; }
+}
+```
+we can parse strongly types values directly to a build instance of the type using the `FluentCommandLineBuilder`
+```
+// create a builder for the ApplicationArguments type
+var b = new FluentCommandLineBuilder<ApplicationArguments>();
+
+// specify which property the value will be assigned too.
+b.Setup(arg => arg.RecordId)
+ .As('r', "record") // define the short and long option name
+ .Required(); 
+
+b.Setup(arg => arg.NewValue)
+ .As('v', "value")
+ .Required();
+
+b.Setup(arg => arg.Silent)
+ .As('s', "silent")
+ .SetDefault(false); // use the standard fluent Api to define expected behaviour
+
+var result = b.Parse(args);
+
+if(result.HasErrors == false)
+{
+   // get the create object from the Object property on the builder.
+   application.Run(b.Object);
+}
+```
 ### Setup Option by specifying long name only
 
 In v1.1 and earlier, to setup an Option a short name must always be supplied. This has now been changed so Options with only long names can be created.
@@ -16,6 +55,8 @@ A `InvalidOptionNameException` is now thrown when setting up an Option if:
 
 - A specified long Option name is a single char in length.
 - A specified long Option name contains `:` or `=` characters anywhere within it.
+
+Short and long Options are now case sensitive. This means that `-s` and `-S` are considered different, also long Options `--long` and `--LONG` are considered different.
 
 ### Breaking Api Changes (!!)
 
