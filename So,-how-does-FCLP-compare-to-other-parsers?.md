@@ -108,7 +108,7 @@ static void Main(string[] args)
     .Required();
 			
    b.Setup(option => option.Verbose)
-    .As('r', "read")
+    .As('v', "verbose")
     .WithDescription("Prints filename to console.")
     .SetDefault(true);
 
