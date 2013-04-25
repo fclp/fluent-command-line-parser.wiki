@@ -1,4 +1,4 @@
-Here is a basic syntax comparison between the Fluent Command Line Parser and other popular command line parsers. The examples are taken from the main pages and have been converted into FCLP syntax to show a side-by-side comparison. 
+Here is a basic side-by-side syntax comparison between the Fluent Command Line Parser and other popular command line parsers. The examples are taken from their main pages, with the right column containing the code converted to the FCLP syntax. 
 <table width="100%">
   <tr>
     <th>NDesk.Options</th>
@@ -27,20 +27,20 @@ static void Main(string[] args)
 ```c#
 static void Main(string[] args)
 {
-   var fclp = new FluentCommandLineParser();
+   var p = new FluentCommandLineParser();
 
    string data = null;
    bool verbose = false;
    bool help   = false;
 
-   fclp.Setup<string>("file")
-       .Callback(f => data = f);
+   p.Setup<string>("file")
+    .Callback(f => data = f);
 
-   fclp.Setup<bool>('v', "verbose")
-       .Callback(v => verbose = v);
+   p.Setup<bool>('v', "verbose")
+    .Callback(v => verbose = v);
 
-   fclp.SetupHelp("h", "?", "help")
-       .Callback(() => help = true);
+   p.SetupHelp("h", "?", "help")
+    .Callback(() => help = true);
 
    var result = fclp.Parse(args);
 }
@@ -62,7 +62,7 @@ class Options
    public string InputFile { get; set; }
 
    [Option('v', "verbose", DefaultValue = true,
-      HelpText = "Prints all messages to standard output.")]
+      HelpText = "Prints filename to console.")]
    public bool Verbose { get; set; }
 
    [ParserState]
@@ -71,8 +71,8 @@ class Options
    [HelpOption]
    public string GetUsage()
    {
-      return HelpText.AutoBuild(this, (HelpText current) => 
-         HelpText.DefaultParsingErrorsHandler(this, current));
+      return HelpText.AutoBuild(this, hlp =>
+         HelpText.DefaultParsingErrorsHandler(this, hlp));
    }
 }
 // Consume them
@@ -84,7 +84,7 @@ static void Main(string[] args)
    {
       // Values are available here
       if (options.Verbose)
-         Console.WriteLine("Filename: {0}", options.InputFile);
+         Console.WriteLine("File: {0}", options.InputFile);
    }
 }
 ```
@@ -100,28 +100,28 @@ public class Options
 // Consume them
 static void Main(string[] args)
 {
-   var fclb = new FluentCommandLineBuilder<Options>();
+   var b = new FluentCommandLineBuilder<Options>();
 
-   fclb.Setup(option => option.InputFile)
-       .As('r', "read")
-       .WithDescription("Input file to be processed.")
-       .Required();
+   b.Setup(option => option.InputFile)
+    .As('r', "read")
+    .WithDescription("Input file to be processed.")
+    .Required();
 			
-   fclb.Setup(option => option.Verbose)
-       .As('r', "read")
-       .WithDescription("Prints all messages to standard output.")
-       .SetDefault(true);
+   b.Setup(option => option.Verbose)
+    .As('r', "read")
+    .WithDescription("Prints filename to console.")
+    .SetDefault(true);
 
-   fclb.SetupHelp("?", "help")
-       .Callback(txt => Console.WriteLine(txt));
+   b.SetupHelp("?", "help")
+    .Callback(hlpTxt => Console.WriteLine(hlpTxt));
 
    var result = fclb.Parse(args);
 
    if (result.HasErrors == false)
    {
       // Values are available here
-      if (fclb.Object.Verbose)
-         Console.WriteLine("Filename: {0}", fclb.Object.InputFile);
+      if (b.Object.Verbose)
+         Console.WriteLine("File: {0}", b.Object.InputFile);
    }
 }
 ```
