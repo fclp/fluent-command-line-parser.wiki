@@ -128,3 +128,5 @@ static void Main(string[] args)
     </td>
   </tr>
 </table>
+
+[![githalytics.com alpha](https://cruel-carlota.pagodabox.com/cbcae8086524a79bd8779e37b579a244 "githalytics.com")](http://githalytics.com/fclp/fluent-command-line-parser)
