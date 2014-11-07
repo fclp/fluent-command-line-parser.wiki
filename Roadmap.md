@@ -1,3 +1,61 @@
+## v1.3
+
+### Enum Support
+Thanks to the initial work from [@pchalamet](https://github.com/pchalamet) enums are now supported out of the box.
+```
+public enum Direction
+{
+	Left = 0,
+	Right = 1,
+	Up = 3,
+	Down = 4
+}
+```
+```
+p.Setup<Direction>('d', "direction")
+ .Callback(d => direction = d);
+```
+To specify 'Right' direction either the text can be provided or the enum integer.
+```
+dosomething.exe --direction Right
+dosomething.exe --direction 1
+```
+
+You can also collect multiple Enum values into a List<TEnum>
+```
+List<Direction> direction;
+
+p.Setup<List<Direction>>('d', "direction")
+ .Callback(d => direction = d);
+```
+For example, specifiying 'Right' and 'Up' values
+```
+dosomething.exe --direction Right Up
+dosomething.exe --direction 1 3
+```
+
+And the generic FluentCommandLineParser<T> (previously known as FluentCommandLineBuilder) also supports enums.
+
+```
+public class Args
+{
+   public Direction Direction { get;set; }
+   public List<Direction> Directions { get;set; }
+}
+```
+```
+var p = new FluentCommandLineParser<Args>();
+
+p.Setup(args => args.Direction)
+ .As('d', "direction");
+
+p.Setup(args => args.Directions)
+ .As("directions");
+```
+### Api Changes (!!)
+
+`FluentCommandLineBuilder<T>` has been renamed to `FluentCommandLineParser<T>`. `FluentCommandLineBuilder` has been made obsolete but will not cause a compiler error in this release. Please replace any usage of with `FluentCommandLineParser<T>`.
+
 ## v1.2
 
 ### Fluent Command Line Builder
