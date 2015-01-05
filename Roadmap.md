@@ -1,7 +1,7 @@
 ## v1.4
 ### Enum Flag Support
 With thanks to [@alexruzzarin](https://github.com/alexruzzarin) enum flags are [now supported](https://github.com/fclp/fluent-command-line-parser/pull/27).
-```
+``` c#
 [Flags]
 enum Direction
 {
@@ -11,11 +11,11 @@ enum Direction
 	West = 8,
 }
 ```
-```
+``` c#
 dosomething.exe --direction South East
 dosomething.exe --direction 4 2
 ```
-```
+``` c#
 static void Main(string[] args)
 {
   var p = new FluentCommandLineParser();
@@ -38,7 +38,7 @@ static void Main(string[] args)
 
 ### Enum Support
 Thanks to the initial work from [@pchalamet](https://github.com/pchalamet) enums are now supported out of the box.
-```
+``` c#
 public enum Direction
 {
 	Left = 0,
@@ -47,39 +47,39 @@ public enum Direction
 	Down = 4
 }
 ```
-```
+``` c#
 p.Setup<Direction>('d', "direction")
  .Callback(d => direction = d);
 ```
 To specify 'Right' direction either the text can be provided or the enum integer.
-```
+``` c#
 dosomething.exe --direction Right
 dosomething.exe --direction 1
 ```
 
 You can also collect multiple Enum values into a List<TEnum>
-```
+``` c#
 List<Direction> direction;
 
 p.Setup<List<Direction>>('d', "direction")
  .Callback(d => direction = d);
 ```
 For example, specifiying 'Right' and 'Up' values
-```
+``` c#
 dosomething.exe --direction Right Up
 dosomething.exe --direction 1 3
 ```
 
 And the generic FluentCommandLineParser<T> (previously known as FluentCommandLineBuilder) also supports enums.
 
-```
+``` c#
 public class Args
 {
    public Direction Direction { get;set; }
    public List<Direction> Directions { get;set; }
 }
 ```
-```
+``` c#
 var p = new FluentCommandLineParser<Args>();
 
 p.Setup(args => args.Direction)
@@ -98,7 +98,7 @@ p.Setup(args => args.Directions)
 Instead of assigning parsed values to variables you can use the Fluent Command Line Builder to automatically create a defined object type and setup individual Options for each strongly-typed property. Because the builder is simply a wrapper around the parser you can still use the Fluent Command Line Parser Api to define the behaviour for each Option.
 
 The Fluent Command Line Builder can build a type and populate the properties with parsed values such as in the following example: 
-```
+``` c#
 public class ApplicationArguments
 {
    public int RecordId { get; set; }
