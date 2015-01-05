@@ -1,3 +1,39 @@
+## v1.4
+### Enum Flag Support
+With thanks to [@alexruzzarin](https://github.com/alexruzzarin) enum flags are [now supported](https://github.com/fclp/fluent-command-line-parser/pull/27).
+``` c#
+[Flags]
+enum Direction
+{
+	North = 1,
+	East = 2,
+	South = 4,
+	West = 8,
+}
+```
+``` c#
+dosomething.exe --direction South East
+dosomething.exe --direction 4 2
+```
+``` c#
+static void Main(string[] args)
+{
+  var p = new FluentCommandLineParser();
+
+  Direction direction;
+
+  p.Setup<Direction>("direction")
+   .Callback(d => direction= d);
+
+  p.Parse(args);
+
+  Assert.IsFalse(direction.HasFlag(Direction.North));
+  Assert.IsTrue(direction.HasFlag(Direction.East));
+  Assert.IsTrue(direction.HasFlag(Direction.South));
+  Assert.IsFalse(direction.HasFlag(Direction.West));
+}
+```
+
 ## v1.3
 
 ### Enum Support
