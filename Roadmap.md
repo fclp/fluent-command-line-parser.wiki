@@ -1,3 +1,23 @@
+## v1.4.2
+
+- Fixes [Issue 63 - Please add support for Nullable<DateTime>](https://github.com/fclp/fluent-command-line-parser/issues/36)
+
+- Added support for parsing URI type
+
+`app.exe --uri https://github.com/fclp/fluent-command-line-parser`
+``` c#
+Uri actual;
+
+var parser = new FluentCommandLineParser();
+
+parser.Setup<Uri>('u', "uri")
+      .Callback(val => actual = val);
+
+parser.Parse(args);
+
+Assert.IsNotNull(actual);
+Assert.AreEqual("https://github.com/fclp/fluent-command-line-parser", actual.AbsoluteUri);
+```
 ## v1.4
 ### Enum Flag Support
 With thanks to [@alexruzzarin](https://github.com/alexruzzarin) enum flags are [now supported](https://github.com/fclp/fluent-command-line-parser/pull/27).
