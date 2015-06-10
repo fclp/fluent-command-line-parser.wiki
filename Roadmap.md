@@ -2,6 +2,13 @@
 
 - Fixes [Issue 63 - Please add support for Nullable<DateTime>](https://github.com/fclp/fluent-command-line-parser/issues/36)
 
+- Added support for boolean on/off
+
+``` c#
+app.exe --boolean on   // boolean is set to true
+app.exe --boolean off  // boolean is set to false
+```
+
 - Added support for parsing URI type
 
 `app.exe --uri https://github.com/fclp/fluent-command-line-parser`
