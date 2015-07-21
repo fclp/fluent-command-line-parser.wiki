@@ -1,7 +1,7 @@
 ## v1.4.3
 
 - [Issue 40 - Support long/int64](https://github.com/fclp/fluent-command-line-parser/issues/40)
-- [Issue 43 - Nullable enum support/int64](https://github.com/fclp/fluent-command-line-parser/issues/43)
+- [Issue 43 - Nullable enum support](https://github.com/fclp/fluent-command-line-parser/issues/43)
 
 ## v1.4.2
 
