@@ -1,3 +1,7 @@
+## v2.0
+
+.NET Standard and  .NET Core support.
+
 ## v1.5
 
 Git style commands. See [this post](https://stackoverflow.com/questions/45289653/fluent-command-line-parser-call-function/47486943#47486943)
