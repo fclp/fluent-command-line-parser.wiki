@@ -1,3 +1,7 @@
+## v1.5
+
+Git style commands. See [this post](https://stackoverflow.com/questions/45289653/fluent-command-line-parser-call-function/47486943#47486943)
+
 ## v1.4.3
 
 - [Issue 40 - Support long/int64](https://github.com/fclp/fluent-command-line-parser/issues/40)
