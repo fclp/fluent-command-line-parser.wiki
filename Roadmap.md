@@ -20,9 +20,11 @@ fclp.Setup(arg => arg.File)`
      `.As('f', "file")`
      `.UseForOrphanArguments(); // if no option specified then values are bound to this option
 ```
- - [Issue 64 - Custom Argument Object Creation](https://github.com/fclp/fluent-command-line-parser/issues/64) `var fclp = new FluentCommandLineParser<StartupArguments>(() => new StartupArguments());`
+ - [Issue 64 - Custom Argument Object Creation](https://github.com/fclp/fluent-command-line-parser/issues/64) 
 
+`var fclp = new FluentCommandLineParser<StartupArguments>(() => new StartupArguments());`
  - [Issue 39 - DisableShortOptions](https://github.com/fclp/fluent-command-line-parser/issues/39)
+
 `var fclp = new FluentCommandLineParser().DisableShortOptions();`
  - [Issue 53 - Custom Formater not passing default parameter value](https://github.com/fclp/fluent-command-line-parser/issues/53)
 ``` c#
@@ -32,8 +34,9 @@ fclp.Setup(arg => arg.File)`
 /// <returns>The default value set or <c>null</c> if no value has been set</returns>
 object GetDefaultValue();
 ```
- - [Issue 42 - UseOwnOptionPrefix](https://github.com/fclp/fluent-command-line-parser/issues/53) `var fclp = new FluentCommandLineParser().UseOwnOptionPrefix("-", "--");`
+ - [Issue 42 - UseOwnOptionPrefix](https://github.com/fclp/fluent-command-line-parser/issues/53)
 
+`var fclp = new FluentCommandLineParser().UseOwnOptionPrefix("-", "--");`
  - [Issue 71 - add option execute sequence support](https://github.com/fclp/fluent-command-line-parser/pull/71) (thanks [@aspark](https://github.com/aspark))
 
 `var parser = new Fclp.FluentCommandLineParser() { ParseSequence = FluentCommandLineParseSequence.SameAsOptions };`
