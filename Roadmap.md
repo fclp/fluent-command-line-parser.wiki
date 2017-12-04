@@ -34,9 +34,10 @@ object GetDefaultValue();
 ```
  - [Issue 42 - UseOwnOptionPrefix](https://github.com/fclp/fluent-command-line-parser/issues/53) `var fclp = new FluentCommandLineParser().UseOwnOptionPrefix("-", "--");`
 
-- [Issue 71 - add option execute sequence support](https://github.com/fclp/fluent-command-line-parser/pull/71) (thanks [@aspark](https://github.com/aspark))
+ - [Issue 71 - add option execute sequence support](https://github.com/fclp/fluent-command-line-parser/pull/71) (thanks [@aspark](https://github.com/aspark))
 
 `var parser = new Fclp.FluentCommandLineParser() { ParseSequence = FluentCommandLineParseSequence.SameAsOptions };`
+ - [Issue 72 - TimeSpan option parser ](https://github.com/fclp/fluent-command-line-parser/pull/72) (thanks [@LazyTarget](https://github.com/LazyTarget))
 
 ## v1.4.3
 
