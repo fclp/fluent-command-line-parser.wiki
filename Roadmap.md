@@ -1,10 +1,42 @@
-## v2.0
+## v2.0 WIP
 
 .NET Standard and  .NET Core support.
 
-## v1.5
+## v1.5 Beta
 
-Git style commands. See [this post](https://stackoverflow.com/questions/45289653/fluent-command-line-parser-call-function/47486943#47486943)
+ - [Git style commands](https://github.com/fclp/fluent-command-line-parser/pull/82) - 
+Commands with independent options such as:
+
+`app.exe add "c:\file1.txt" "c:\file2.txt" --verbose --ignore-errors`
+`app.exe rem "c:\file1.txt" "c:\file2.txt" --verbose`
+
+ - [Issue 89 - UseForOrphanArguments](https://github.com/fclp/fluent-command-line-parser/issues/89)
+
+`app.exe "c:\my folder\datafile.dat" will result in fclp.Object.File == "c:\\my folder\datafile.dat`
+```c#
+var fclp = new FluentCommandLineParser<Args>();
+
+fclp.Setup(arg => arg.File)`
+     `.As('f', "file")`
+     `.UseForOrphanArguments(); // if no option specified then values are bound to this option
+```
+ - [Issue 64 - Custom Argument Object Creation](https://github.com/fclp/fluent-command-line-parser/issues/64) `var fclp = new FluentCommandLineParser<StartupArguments>(() => new StartupArguments());`
+
+ - [Issue 39 - DisableShortOptions](https://github.com/fclp/fluent-command-line-parser/issues/39)
+`var fclp = new FluentCommandLineParser().DisableShortOptions();`
+ - [Issue 53 - Custom Formater not passing default parameter value](https://github.com/fclp/fluent-command-line-parser/issues/53)
+``` c#
+/// <summary>
+/// Gets the default value set for this options
+/// </summary>
+/// <returns>The default value set or <c>null</c> if no value has been set</returns>
+object GetDefaultValue();
+```
+ - [Issue 42 - UseOwnOptionPrefix](https://github.com/fclp/fluent-command-line-parser/issues/53) `var fclp = new FluentCommandLineParser().UseOwnOptionPrefix("-", "--");`
+
+- [Issue 71 - add option execute sequence support](https://github.com/fclp/fluent-command-line-parser/pull/71) (thanks [@aspark](https://github.com/aspark))
+
+`var parser = new Fclp.FluentCommandLineParser() { ParseSequence = FluentCommandLineParseSequence.SameAsOptions };`
 
 ## v1.4.3
 
