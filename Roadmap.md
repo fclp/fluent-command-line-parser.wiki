@@ -1,9 +1,6 @@
 ## v2.0 WIP
 
-.NET Standard and  .NET Core support.
-
-## v1.5 Beta
-
+ - .NET Standard 2.0 nuget package (existing package still targets .NET 3.5 Client Framework)
  - [Issue 82 - Git style commands](https://github.com/fclp/fluent-command-line-parser/pull/82) - 
 Commands with independent options such as:
 
@@ -41,12 +38,24 @@ object GetDefaultValue();
 
 `var parser = new Fclp.FluentCommandLineParser() { ParseSequence = FluentCommandLineParseSequence.SameAsOptions };`
  - [Issue 72 - TimeSpan option parser ](https://github.com/fclp/fluent-command-line-parser/pull/72) (thanks [@LazyTarget](https://github.com/LazyTarget))
+ - [Issue 60 - Replace AdditionalOptionsFound with AdditionalOptions](https://github.com/fclp/fluent-command-line-parser/issues/60)
+
+
+### Breaking Api Changes (!!)
+
+* `ICommandLineParserResult.AdditionalOptionsFound` property has been replaced with `ICommandLineParserResult.AdditionalOptions` which contains the actual `ParsedOption` object instead of strings.
+
+Removed old marked obsolete code completely
+
+* `FluentCommandLineBuilder` class
+* `FluentCommandLineBuilder<TType>` class
+* `FluentCommandLineParser.Setup<T>(string shortOption, string longOption)` method
 
 ## v1.4.3
 
 - [Issue 40 - Support long/int64](https://github.com/fclp/fluent-command-line-parser/issues/40)
 - [Issue 43 - Nullable enum support](https://github.com/fclp/fluent-command-line-parser/issues/43)
-
+ 
 ## v1.4.2
 
 - Fixes [Issue 36 - Please add support for Nullable<DateTime>](https://github.com/fclp/fluent-command-line-parser/issues/36)
