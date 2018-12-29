@@ -4,7 +4,7 @@
  - [Issue 82 - Git style commands](https://github.com/fclp/fluent-command-line-parser/pull/82) - 
 Commands with independent options such as:
 
-`app.exe add "c:\file1.txt" "c:\file2.txt" --verbose --ignore-errors`
+`app.exe add "c:\file1.txt" "c:\file2.txt" --verbose --ignore-errors`  
 `app.exe rem "c:\file1.txt" "c:\file2.txt" --verbose`
 
  - [Issue 89 - UseForOrphanArguments](https://github.com/fclp/fluent-command-line-parser/issues/89)
